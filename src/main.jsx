@@ -1134,6 +1134,10 @@ function Shell({ user, onLogout, busy }) {
           {userSections.map((s) => navItem(s))}
           {adminSections.length > 0 && <p className="nav-group">ผู้ดูแลระบบ</p>}
           {adminSections.map((s) => navItem(s))}
+          <a href="/manual.html" className="nav-item">
+            <Icon name="clipboard" />
+            <span>คู่มือการใช้งาน</span>
+          </a>
         </nav>
         <a
           href="#account"
@@ -1268,6 +1272,10 @@ function Shell({ user, onLogout, busy }) {
             {sections
               .filter((s) => s.key !== "home")
               .map((s) => navItem(s, true))}
+            <a href="/manual.html" className="nav-item">
+              <Icon name="clipboard" />
+              <span>คู่มือ</span>
+            </a>
           </nav>
           <button className="danger-button" onClick={onLogout} disabled={busy}>
             <Icon name="logout" size={20} />
