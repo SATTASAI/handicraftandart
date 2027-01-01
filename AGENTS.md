@@ -39,3 +39,12 @@ This is a fresh account system after the owner deleted the old app. Latest instr
 - Home banner (ครั้งที่ 74): public/portal/media/banner74 holds a text-free background (base.webp, text inpainted out) plus transparent text layers cut from the owner's banner; positions and entrance/sparkle animations live in public/portal/banner.css (CSP forbids inline style attributes). To change the banner, regenerate all layers from the new image together.
 
 - Smoothness rules: portal pages keep every stylesheet in <head> (no <link> in body), load /portal/theme-boot.js right after <body> so night mode applies before paint, and use cross-document view transitions (app.css). server/index.js staticCache() sets browser caching for static files; bump the sw.js CACHE name whenever portal CSS/JS changes. Workspace tabs (home included) switch in-app via navigate() with document.startViewTransition; the header "หน้าเว็บหลัก" link is the way back to the portal. Animate only transform/opacity.
+
+## คู่มือการใช้งาน (ต้องอัปเดตคู่กับฟีเจอร์เสมอ)
+
+- คู่มือของระบบนี้คือ `public/manual.html` ผู้ใช้เปิดจากปุ่ม "คู่มือการใช้งาน" ในหน้าระบบ ห้ามเอาปุ่มออก
+- เพิ่มฟีเจอร์ใหม่ หรือเปลี่ยนเมนู ปุ่ม ขั้นตอน สิทธิ์ เกณฑ์ หรือข้อจำกัดที่ผู้ใช้เห็น **ต้องแก้คู่มือใน PR เดียวกัน** พร้อมวันที่ "ปรับปรุงล่าสุด" และเลขแพทช์ท้ายหน้า
+- งานที่กระทบหลายระบบ ต้องแก้คู่มือของทุกระบบที่กระทบ · งานที่ผู้ใช้ไม่เห็นความต่าง ไม่ต้องแก้ แต่ให้ระบุใน PR ว่า "คู่มือไม่เปลี่ยน"
+- ชื่อเมนูและปุ่มในคู่มือต้องตรงกับหน้าจอจริง เขียนให้คนที่ไม่ใช่สายเทคนิคทำตามได้
+- คู่มือเปิดได้โดยไม่ล็อกอิน: ห้ามใส่รหัสผ่าน secret ชื่อนักเรียน หรือข้อมูลส่วนบุคคล
+- (คำสั่งผู้ใช้ 1 ม.ค. 2570)
